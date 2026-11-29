@@ -1,7 +1,7 @@
 Syntho Unique Product Reference
 ================================
 
-**Version:** 19.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
 
 Enforce unique Internal References (SKUs) across all products and variants.
 

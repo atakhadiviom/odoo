@@ -1,9 +1,9 @@
 Barcode Nomenclature Enable
 ===========================
 
-**Version:** 19.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
 
-Unlocks the hidden **Barcode Nomenclature** menu in Odoo 19 Community Edition,
+Unlocks the hidden **Barcode Nomenclature** menu in Odoo 20 Community Edition,
 giving Inventory Managers full CRUD access to nomenclature rules without
 requiring developer mode or any technical tricks.
 

@@ -1,7 +1,7 @@
 Syntho Auto Backup
 ==================
 
-**Version:** 19.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
 
 Automatically back up your Odoo database on a configurable schedule.
 

@@ -1,7 +1,7 @@
 Syntho Product Brand
 ====================
 
-**Version:** 19.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
 
 Add a Brand field to your products and organise your catalog by brand.
 
