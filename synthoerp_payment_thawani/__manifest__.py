@@ -23,6 +23,7 @@ customer name, and related sale order reference when available.
     ],
     "images": [
         "static/description/banner.png",
+        "static/description/screenshot_odoo20.png",
         "static/description/provider_settings.png",
         "static/description/payment_flow.png",
     ],
