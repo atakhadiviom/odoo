@@ -28,17 +28,17 @@ class TestProductMultilangSearch(TransactionCase):
         return template.product_variant_id
 
     def test_product_search_by_arabic_name_in_english_ui(self):
-        variant = self._create_product_with_arabic_name("Premium Saffron", "زعفران فاخر")
+        variant = self._create_product_with_arabic_name("Office Chair", "كرسي مكتب")
 
-        results = self.env["product.product"].with_context(lang="en_US").name_search("زعفران")
+        results = self.env["product.product"].with_context(lang="en_US").name_search("كرسي")
         result_ids = [record_id for record_id, _display_name in results]
 
         self.assertIn(variant.id, result_ids)
 
     def test_product_search_by_english_name_still_works(self):
-        variant = self._create_product_with_arabic_name("Premium Saffron", "زعفران فاخر")
+        variant = self._create_product_with_arabic_name("Office Chair", "كرسي مكتب")
 
-        results = self.env["product.product"].with_context(lang="en_US").name_search("Premium")
+        results = self.env["product.product"].with_context(lang="en_US").name_search("Office")
         result_ids = [record_id for record_id, _display_name in results]
 
         self.assertIn(variant.id, result_ids)
