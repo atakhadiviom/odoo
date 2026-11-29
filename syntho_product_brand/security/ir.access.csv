@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_brand,access.product.brand.user,product.brand,base.group_user,r,
+access_product_brand_system,access.product.brand.system,product.brand,base.group_system,crud,

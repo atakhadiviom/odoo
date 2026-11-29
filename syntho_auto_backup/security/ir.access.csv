@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_auto_backup_config,access.auto.backup.config,auto.backup.config,base.group_system,crud,

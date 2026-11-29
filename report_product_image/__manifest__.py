@@ -1,6 +1,6 @@
 {
     'name': 'Product Images on Reports',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'summary': 'Show product images on quotations, invoices, and purchase orders',
     'description': """
 Product Images on Reports

@@ -1,6 +1,6 @@
 {
     'name': 'POS Exchange',
-    'version': '19.0.1.1.0',
+    'version': '20.0.1.1.0',
     'summary': 'Process POS exchanges on refund receipts',
     'description': """
 POS Exchange

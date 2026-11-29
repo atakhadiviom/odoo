@@ -5,7 +5,13 @@
         <field name="code">thawani</field>
         <field name="module_id" ref="base.module_synthoerp_payment_thawani"/>
         <field name="image_128" type="base64" file="synthoerp_payment_thawani/static/description/icon.png"/>
-        <field name="payment_method_ids" eval="[Command.set([ref('payment.payment_method_card')])]"/>
         <field name="redirect_form_view_id" ref="synthoerp_payment_thawani.redirect_form"/>
     </record>
+
+    <record id="payment_method_thawani_card" model="payment.method">
+        <field name="name">Card</field>
+        <field name="code">card</field>
+        <field name="provider_id" ref="payment_provider_thawani"/>
+    </record>
+
 </odoo>

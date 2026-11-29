@@ -1,7 +1,7 @@
 {
     "name": "Thawani Payment",
     "category": "Accounting/Payment Provider",
-    "version": "19.0.1.2.0",
+    "version": "20.0.1.2.0",
     "summary": "Accept Thawani Pay checkout payments in Odoo",
     "description": """
 Thawani Payment

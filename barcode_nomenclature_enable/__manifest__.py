@@ -1,6 +1,6 @@
 {
     'name': 'Barcode Nomenclature',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'summary': 'Manage barcode nomenclature rules from Inventory',
     'description': """
 Barcode Nomenclature Enable

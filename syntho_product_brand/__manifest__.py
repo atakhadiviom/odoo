@@ -1,6 +1,6 @@
 {
     'name': 'Product Brand',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'summary': 'Organize products with brand records and logos',
     'description': """
 Product Brand
@@ -14,7 +14,7 @@ This module adds a Brand model and links it to Product Templates.
     'website': 'https://www.synthoerp.com/',
     'depends': ['product', 'sale'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/product_brand_views.xml',
         'views/product_template_views.xml',
     ],

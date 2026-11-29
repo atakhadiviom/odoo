@@ -1,6 +1,6 @@
 {
     'name': 'Product Multilang Search',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'summary': 'Search products by name in any installed language on order lines.',
     'description': """
 Product Multi-Language Search

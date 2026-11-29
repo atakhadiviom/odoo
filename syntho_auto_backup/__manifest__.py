@@ -1,6 +1,6 @@
 {
     'name': 'Auto Backup',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'summary': 'Schedule automatic Odoo database backups',
     'description': """
 Auto Backup
@@ -14,7 +14,7 @@ This is a very frequently requested feature on forums.
     'website': 'https://www.synthoerp.com/',
     'depends': ['base'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/config_data.xml',
         'data/cron_data.xml',
         'views/backup_config_views.xml',

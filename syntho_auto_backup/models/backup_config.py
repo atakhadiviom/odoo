@@ -1,6 +1,17 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
-from odoo.service.db import dump_db
+try:  # Odoo <= 19
+    from odoo.service.db import dump_db as _legacy_dump_db
+except ImportError:  # Odoo 20+
+    _legacy_dump_db = None
+
+
+def dump_db(db_name, stream, backup_format):
+    """Call Odoo's database dump with the signature of both 19 and 20."""
+    if _legacy_dump_db is not None:
+        return _legacy_dump_db(db_name, stream, backup_format)
+    from odoo.modules.db import dump
+    return dump(db_name, stream, backup_format=backup_format)
 import os
 import datetime
 import subprocess
