@@ -6,7 +6,7 @@
 Barcode Nomenclature Enable
 ===========================
 
-By default, Odoo 19 Community Edition hides the **Barcode Nomenclature** menu
+By default, Odoo 20 Community Edition hides the **Barcode Nomenclature** menu
 under Inventory → Configuration → Products. This module makes it fully
 accessible to Inventory Managers — no developer mode or technical tricks needed.
 
