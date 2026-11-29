@@ -8,7 +8,7 @@ class TestThawaniGetApiUrl(TransactionCase):
         # Mock the provider to isolate test from DB and ORM logic as we only want to test _thawani_get_api_url
         self.provider = MagicMock()
         # Bind the method to the mock to test it as an instance method
-        from synthoerp_payment_thawani.models.payment_provider import PaymentProvider
+        from odoo.addons.synthoerp_payment_thawani.models.payment_provider import PaymentProvider
         self.provider._thawani_get_api_url = PaymentProvider._thawani_get_api_url.__get__(self.provider, PaymentProvider)
 
     def test_thawani_get_api_url_test_env_defaults(self):

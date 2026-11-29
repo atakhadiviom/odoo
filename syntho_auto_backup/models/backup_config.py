@@ -36,7 +36,7 @@ class BackupConfig(models.Model):
             if not record.folder:
                 continue
 
-            base_dir = self.env['ir.config_parameter'].sudo().get_param('auto_backup.base_dir', '/var/lib/odoo/backups')
+            base_dir = self.env['ir.config_parameter'].sudo().get_str('auto_backup.base_dir', '/var/lib/odoo/backups')
             abs_base_dir = os.path.abspath(base_dir)
             abs_folder = os.path.abspath(record.folder)
 
