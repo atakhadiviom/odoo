@@ -1,7 +1,7 @@
 {
     'name': 'Barcode Nomenclature',
-    'version': '20.0.1.1.0',
-    'summary': 'Create, edit and manage barcode nomenclature rules from Inventory',
+    'version': '20.0.1.2.0',
+    'summary': 'Create, edit and manage barcode nomenclature rules from the Home Menu',
     'description': """
 Barcode Nomenclature
 ====================

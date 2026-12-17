@@ -1,7 +1,7 @@
 Product Images on Reports
 =========================
 
-**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
+**Version:** 20.0.1.2.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
 Show product thumbnail images on quotations, sales orders, customer invoices
 and purchase orders.
@@ -18,7 +18,7 @@ Features
 Video tutorial
 --------------
 
-https://www.youtube.com/watch?v=uS4L8OblbNI
+https://www.youtube.com/watch?v=evzteG738Xk
 
 Requirements
 ------------

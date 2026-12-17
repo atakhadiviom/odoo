@@ -7,7 +7,7 @@
         <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Administration</span>
       </div>
       <h1 class="display-6 fw-bold mb-3">Auto Backup</h1>
-      <p class="lead text-muted mb-0">Schedule automatic backups of your Odoo database to a folder on your server, in Odoo ZIP format or as a PostgreSQL custom dump.</p>
+      <p class="lead text-muted mb-0">Schedule automatic backups of your Odoo database to a folder on your server, in Odoo ZIP format or a PostgreSQL custom dump, and optionally upload each finished backup to Google Drive.</p>
     </div>
   </div>
 </section>
@@ -15,39 +15,60 @@
 <section class="container pb-2">
   <h2 class="h3 fw-bold mb-4">Key features</h2>
   <div class="row">
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Backup configurations</h3><p class="text-muted mb-0">Create one or more backup targets with a name, a folder and a format from the Auto Backup menu in Settings.</p></div></div>
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">ZIP or Dump</h3><p class="text-muted mb-0">Choose an Odoo ZIP export or a PostgreSQL custom dump (pg_dump).</p></div></div>
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Safe folder policy</h3><p class="text-muted mb-0">Backup directories must stay inside the folder set in the <code>auto_backup.base_dir</code> system parameter.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">ZIP or Dump</h3><p class="text-muted mb-0">Choose an Odoo ZIP export (database and filestore) or a PostgreSQL custom dump (<code>pg_dump</code>, database only).</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Google Drive upload</h3><p class="text-muted mb-0">Connect your own Google account with a Google Cloud OAuth client; after the local backup is written, it is uploaded to Drive and the link is saved on the configuration.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Keep Backups</h3><p class="text-muted mb-0">Old copies of this database in the backup folder are trimmed automatically so only the newest N files stay (0 keeps every file).</p></div></div>
   </div>
 </section>
 
 <section class="container py-4">
   <h2 class="h3 fw-bold mb-4">How it works</h2>
   <div class="row">
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">1. Create a configuration</h3><p class="text-muted mb-0">Open Settings &gt; Technical &gt; Auto Backup and set a name, a backup directory and a format (Zip or Dump).</p></div></div>
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">2. Enable the scheduled action</h3><p class="text-muted mb-0">Open Settings &gt; Technical &gt; Scheduled Actions, select Automatic Database Backup and enable it. The action is created inactive.</p></div></div>
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Let it run</h3><p class="text-muted mb-0">Backups are written as &lt;database&gt;_&lt;YYYYMMDD_HHMMSS&gt;.&lt;zip|dump&gt; inside the chosen folder. Copy them off the server or archive them as needed.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">1. Set the schedule</h3><p class="text-muted mb-0">Open Settings &gt; Auto Backup, set the Backup folder and switch on <strong>Run daily</strong>. The Automatic Database Backup scheduled action is created inactive and this switch enables it.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">2. Connect Google Drive (optional)</h3><p class="text-muted mb-0">Create a Google Cloud OAuth client (Web application), add the Redirect URI shown on the tab, paste the Client ID and Client Secret and click <strong>Connect Google Drive</strong>. The module includes <code>OAUTH_SETUP.md</code> with the Google Cloud steps.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Create a configuration</h3><p class="text-muted mb-0">Open Auto Backup &gt; Backup Configurations and set a name, backup directory and format. Tick <strong>Upload to Google Drive</strong> for a Drive copy and use <strong>Back Up Now</strong> to test.</p></div></div>
+  </div>
+</section>
+
+<section class="container py-4" id="video-walkthrough">
+  <div class="row justify-content-center text-center mb-4">
+    <div class="col-lg-9">
+      <span class="badge rounded-pill text-bg-light border text-muted fw-semibold mb-2">Video tutorial</span>
+      <h2 class="h3 fw-bold mb-2">See Auto Backup and Google Drive in action</h2>
+      <p class="text-muted mb-0">Watch a 110-second walkthrough in Odoo 20: install Auto Backup, turn on the daily job, connect one Google account with your own OAuth client, then press Back Up Now and open the finished ZIP in Google Drive.</p>
+    </div>
+  </div>
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="border rounded-4 overflow-hidden shadow-sm" style="background:#0b1220;">
+        <div data-oe-expression="//www.youtube.com/embed/0F993hFrAJI?rel=0&amp;autoplay=0" class="media_iframe_video">
+          <div class="css_editable_mode_display"></div>
+          <div class="media_iframe_video_size"></div>
+        </div>
+      </div>
+      <p class="text-center text-muted small mt-3 mb-0">1 min 50 s &middot; English captions &middot; <a href="https://www.youtube.com/watch?v=0F993hFrAJI" target="_blank" rel="noopener">Open on YouTube</a></p>
+    </div>
   </div>
 </section>
 
 <section class="container py-4">
   <h2 class="h3 fw-bold mb-4">Screenshots</h2>
   <div class="mb-4 text-center">
-    <img class="img-fluid rounded-4 border shadow-sm" src="auto_backup_overview.png" alt="Auto Backup overview: backup configurations in Odoo 20 Settings"/>
-    <p class="text-muted small mt-2 mb-0">Auto Backup in Odoo 20: backup configurations saved in Settings</p>
+    <img class="img-fluid rounded-4 border shadow-sm" src="auto_backup_overview.png" alt="Auto Backup overview: backup configuration with Google Drive upload in Odoo 20"/>
+    <p class="text-muted small mt-2 mb-0">Auto Backup in Odoo 20: a backup configuration with Google Drive upload and automatic cleanup</p>
   </div>
   <div class="row">
-    <div class="col-lg-6 mb-4 text-center">
-      <img class="img-fluid rounded-4 border shadow-sm" src="backup_configurations.png" alt="Backup Configuration list with Daily ZIP backup and Weekly database dump"/>
-      <p class="text-muted small mt-2 mb-0">Backup Configuration in Odoo 20: a Daily ZIP backup and a Weekly database dump, each with its own folder and format.</p>
-    </div>
-    <div class="col-lg-6 mb-4 text-center">
-      <img class="img-fluid rounded-4 border shadow-sm" src="backup_form.png" alt="Backup configuration form with name, backup directory and format"/>
-      <p class="text-muted small mt-2 mb-0">A backup configuration: name, backup directory and format (Zip or Dump).</p>
+    <div class="col-lg-10 mx-auto mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="auto_backup_settings.png" alt="Settings Auto Backup tab with Run daily, Backup folder and Google Drive connection"/>
+      <p class="text-muted small mt-2 mb-0">Settings &gt; Auto Backup: Run daily, Backup folder, Google Drive connection, Client ID, Client Secret and Redirect URI. Demo values are shown and the connection is not connected.</p>
     </div>
     <div class="col-lg-10 mx-auto mb-4 text-center">
-      <img class="img-fluid rounded-4 border shadow-sm" src="scheduled_action.png" alt="Scheduled Actions list showing the Automatic Database Backup action"/>
-      <p class="text-muted small mt-2 mb-0">The module creates the Automatic Database Backup scheduled action with a one-day interval. It is inactive by default; enable it to run backups automatically.</p>
+      <img class="img-fluid rounded-4 border shadow-sm" src="backup_configurations.png" alt="Backup Configuration list with Daily ZIP backup and Weekly database dump"/>
+      <p class="text-muted small mt-2 mb-0">Backup Configurations: a Daily ZIP backup and a Weekly database dump, with the Upload to Google Drive column and Last Backup date.</p>
+    </div>
+    <div class="col-lg-10 mx-auto mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="backup_form.png" alt="Backup configuration form with name, backup directory, format, Keep Backups, Upload to Google Drive and Last Backup"/>
+      <p class="text-muted small mt-2 mb-0">A backup configuration: name, backup directory, format, Keep Backups, Upload to Google Drive and the last backup time and file name.</p>
     </div>
   </div>
 </section>
@@ -56,13 +77,14 @@
   <div class="border rounded-4 p-4 bg-light">
     <h2 class="h5 fw-bold mb-3">Good to know</h2>
     <ul class="mb-0">
-      <li class="mb-2">The Automatic Database Backup scheduled action is created inactive. Enable it in Settings &gt; Technical &gt; Scheduled Actions (turn on developer mode if the Technical menu is not shown).</li>
-      <li class="mb-2">The menu lives under Settings &gt; Technical &gt; Auto Backup; only Settings administrators can manage backup configurations.</li>
-      <li class="mb-2">ZIP uses Odoo's built-in database dump. Dump format calls <code>pg_dump</code>, which must be installed and able to connect to the database with the Odoo process environment; in a Docker setup where PostgreSQL runs in another container, set <code>PGHOST</code>, <code>PGUSER</code> and <code>PGPASSWORD</code> for the Odoo service.</li>
+      <li class="mb-2">Zip uses Odoo's built-in database dump (database and filestore). Dump calls <code>pg_dump</code>, which must be installed and able to connect to the database with the Odoo process environment; in a Docker setup where PostgreSQL runs in another container, set <code>PGHOST</code>, <code>PGUSER</code> and <code>PGPASSWORD</code> for the Odoo service.</li>
       <li class="mb-2">Backup folders must stay inside <code>auto_backup.base_dir</code> (default <code>/var/lib/odoo/backups</code>).</li>
-      <li class="mb-2">No automatic cleanup: old backup files stay in the folder until you remove or archive them.</li>
+      <li class="mb-2">The Automatic Database Backup scheduled action is created inactive; the Run daily switch on Settings &gt; Auto Backup enables it (turn on developer mode if the Technical menu is not shown). Only Settings administrators can manage backup configurations.</li>
+      <li class="mb-2">Google Drive upload is optional. It uses your own Google Cloud OAuth client and the <code>drive.file</code> scope, so the app only sees the files it creates. The refresh token is stored in a system parameter.</li>
+      <li class="mb-2">While the OAuth app in Google Cloud is in Testing mode, Google expires the refresh token after 7 days and uploads stop until you reconnect. Publish the OAuth app or reconnect when needed.</li>
+      <li class="mb-2">Keep Backups removes older copies of this database written by the module in the backup folder; set it to 0 to keep every file. Other files in the folder are left alone.</li>
       <li class="mb-2">Requires Odoo 20.0.</li>
-      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data.</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (fictitious company, demo Client ID values and a test backup file).</li>
     </ul>
   </div>
 </section>

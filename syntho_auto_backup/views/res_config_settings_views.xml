@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.syntho.auto.backup</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Auto Backup" string="Auto Backup"
+                     name="syntho_auto_backup"
+                     logo="/syntho_auto_backup/static/description/icon.png">
+                    <block title="Backups" name="auto_backup_general_block">
+                        <setting id="auto_backup_daily_setting"
+                                 string="Run daily"
+                                 help="Back up every database configuration once a day. Off until you switch it on.">
+                            <field name="auto_backup_daily"/>
+                        </setting>
+                        <setting id="auto_backup_base_dir_setting"
+                                 string="Backup folder"
+                                 help="Server folder that holds the backup files. A backup configuration must point inside it.">
+                            <field name="auto_backup_base_dir"
+                                   placeholder="/var/lib/odoo/backups"/>
+                        </setting>
+                    </block>
+                    <block title="Google Drive" name="auto_backup_google_drive_block">
+
+                        <setting id="auto_backup_google_drive_connection"
+                                 string="Connection"
+                                 help="Every backup you switch this on for is copied to this Google Drive account">
+                            <div>
+                                <span class="badge text-bg-success rounded-pill"
+                                      invisible="not auto_backup_drive_connected">Connected</span>
+                                <span class="badge text-bg-secondary rounded-pill"
+                                      invisible="auto_backup_drive_connected">Not connected</span>
+                            </div>
+                            <field name="auto_backup_drive_account" readonly="1"
+                                   invisible="not auto_backup_drive_connected"
+                                   class="fw-bold"/>
+                            <div class="mt8">
+                                <button name="action_auto_backup_connect" type="object"
+                                        string="Connect Google Drive" icon="east"
+                                        class="btn-link"
+                                        invisible="auto_backup_drive_connected"/>
+                                <button name="action_auto_backup_disconnect" type="object"
+                                        string="Disconnect" icon="east"
+                                        class="btn-link"
+                                        invisible="not auto_backup_drive_connected"
+                                        confirm="Remove the Google Drive connection from this database?"/>
+                            </div>
+                        </setting>
+
+                        <setting id="auto_backup_google_client_id"
+                                 string="Client ID"
+                                 help="OAuth 2.0 Client ID from Google Cloud Console">
+                            <field name="auto_backup_client_id"
+                                   placeholder="...apps.googleusercontent.com"/>
+                        </setting>
+
+                        <setting id="auto_backup_google_client_secret"
+                                 string="Client Secret"
+                                 help="OAuth 2.0 Client Secret from Google Cloud Console">
+                            <field name="auto_backup_client_secret" password="True"/>
+                        </setting>
+
+                        <setting id="auto_backup_google_redirect_uri"
+                                 string="Redirect URI"
+                                 help="Add this exact address to the Authorised redirect URIs of your OAuth client">
+                            <field name="auto_backup_redirect_uri" readonly="1"
+                                   widget="CopyClipboardChar" class="text-break"/>
+                        </setting>
+
+                    </block>
+                    <block title="Before you publish"
+                           name="auto_backup_testing_block">
+                        <setting id="auto_backup_testing_note"
+                                 string="Testing mode"
+                                 help="While the OAuth app in Google Cloud is in Testing, Google's refresh token expires after 7 days and uploads stop until you reconnect.">
+                            <div class="text-muted">
+                                Google's Testing mode ends access after 7 days.
+                                Reconnect, or publish the OAuth app in Google
+                                Cloud, before you rely on scheduled uploads.
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

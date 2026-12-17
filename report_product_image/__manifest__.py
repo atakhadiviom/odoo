@@ -1,6 +1,6 @@
 {
     'name': 'Product Images on Reports',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'summary': 'Show product images on quotations, invoices, and purchase orders',
     'description': """
 Product Images on Reports
@@ -18,7 +18,7 @@ Features
   with an empty image cell
 * Pure QWeb template inheritance: no new models, menus or configuration
 
-Video tutorial: https://www.youtube.com/watch?v=uS4L8OblbNI
+Video tutorial: https://www.youtube.com/watch?v=evzteG738Xk
 
 Requirements: Odoo 20.0 with Sales (sale), Invoicing (account) and Purchase
 (purchase) installed. Product images are taken from the product form.

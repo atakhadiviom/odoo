@@ -8,6 +8,8 @@
                 <field name="name"/>
                 <field name="folder"/>
                 <field name="format"/>
+                <field name="upload_drive"/>
+                <field name="last_backup"/>
             </list>
         </field>
     </record>
@@ -17,11 +19,33 @@
         <field name="model">auto.backup.config</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_backup_now" type="object"
+                            string="Back Up Now" class="oe_highlight"/>
+                    <button name="action_open_drive_link" type="object"
+                            string="Open in Google Drive"
+                            invisible="not drive_web_link"/>
+                </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="folder"/>
-                        <field name="format"/>
+                        <group string="Backup">
+                            <field name="name"/>
+                            <field name="folder" placeholder="/var/lib/odoo/backups"/>
+                            <field name="format"/>
+                            <field name="max_backups"/>
+                        </group>
+                        <group string="Google Drive">
+                            <field name="upload_drive"/>
+                            <field name="drive_folder" invisible="not upload_drive"/>
+                            <field name="drive_web_link" invisible="not drive_web_link"
+                                   widget="url"/>
+                        </group>
+                    </group>
+                    <group string="Last Backup">
+                        <field name="last_backup"/>
+                        <field name="last_backup_file"/>
+                        <field name="last_error" invisible="not last_error"
+                               class="text-danger"/>
                     </group>
                 </sheet>
             </form>
@@ -29,14 +53,18 @@
     </record>
 
     <record id="action_backup_config" model="ir.actions.act_window">
-        <field name="name">Backup Configuration</field>
+        <field name="name">Backup Configurations</field>
         <field name="res_model">auto.backup.config</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_backup_config"
+    <menuitem id="menu_auto_backup_root"
               name="Auto Backup"
-              parent="base.menu_custom"
-              action="action_backup_config"
               sequence="100"/>
+
+    <menuitem id="menu_backup_config"
+              name="Backup Configurations"
+              parent="menu_auto_backup_root"
+              action="action_backup_config"
+              sequence="10"/>
 </odoo>

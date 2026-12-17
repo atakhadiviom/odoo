@@ -1,6 +1,6 @@
 {
     'name': 'Product Multilang Search',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'summary': 'Search products by translated name on quotations, purchase orders and more',
     'description': """
 Product Multi-Language Search
@@ -26,6 +26,8 @@ Features
 Example: a product is named "Ergonomic Office Chair" in English and has an
 Arabic translation. With the interface in English, typing the Arabic word
 for "chair" on a sales order line or a request for quotation finds it.
+
+Video tutorial: https://www.youtube.com/watch?v=nqtd0oDfjdE
 
 Requirements: Odoo 20.0 with the standard product module. Install the target
 languages in Settings and add translated product names with the standard

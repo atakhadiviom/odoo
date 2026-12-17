@@ -1,7 +1,7 @@
 Product Multi-Language Search
 =============================
 
-**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
+**Version:** 20.0.1.2.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
 Search products by translated names on order lines and any product lookup,
 regardless of the user's interface language.
@@ -14,6 +14,11 @@ Features
 - Keeps matches in the current interface language first
 - Works on sales order lines, purchase order lines and other product lookups
 - No configuration after install
+
+Video tutorial
+--------------
+
+https://www.youtube.com/watch?v=nqtd0oDfjdE
 
 Requirements
 ------------

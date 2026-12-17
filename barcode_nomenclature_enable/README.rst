@@ -1,7 +1,7 @@
 Barcode Nomenclature
 ====================
 
-**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
+**Version:** 20.0.1.2.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
 Manage the barcode rules Odoo uses to read product, weight, price and custom
 barcodes, right from the Home Menu, without developer mode or technical
