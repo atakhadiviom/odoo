@@ -1,38 +1,68 @@
 <section class="container py-5">
-    <div class="row align-items-center">
-        <div class="col-lg-6">
-            <h1 class="display-4 font-weight-bold mb-3">Auto Backup</h1>
-            <p class="lead text-muted mb-4">
-                Schedule Odoo database backups to a protected server folder in ZIP or dump format.
-            </p>
-            <div class="row">
-                <div class="col-md-6 mb-3"><div class="border rounded p-3 h-100"><h3 class="h5 mb-2">Scheduled backups</h3><p class="mb-0 text-muted">Run automated backups from a cron-managed configuration.</p></div></div>
-                <div class="col-md-6 mb-3"><div class="border rounded p-3 h-100"><h3 class="h5 mb-2">Safe folder policy</h3><p class="mb-0 text-muted">Restricts backup paths to the configured base directory.</p></div></div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <img class="img-fluid rounded border" src="banner.png" alt="Auto backup overview"/>
-        </div>
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="icon.png" width="56" height="56" class="rounded-3 border bg-white" alt="Auto Backup icon"/>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Odoo 20.0</span>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Administration</span>
+      </div>
+      <h1 class="display-6 fw-bold mb-3">Auto Backup</h1>
+      <p class="lead text-muted mb-0">Schedule automatic backups of your Odoo database to a folder on your server, in Odoo ZIP format or as a PostgreSQL custom dump.</p>
     </div>
+  </div>
+</section>
+
+<section class="container pb-2">
+  <h2 class="h3 fw-bold mb-4">Key features</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Backup configurations</h3><p class="text-muted mb-0">Create one or more backup targets with a name, a folder and a format from the Auto Backup menu in Settings.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">ZIP or Dump</h3><p class="text-muted mb-0">Choose an Odoo ZIP export or a PostgreSQL custom dump (pg_dump).</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Safe folder policy</h3><p class="text-muted mb-0">Backup directories must stay inside the folder set in the <code>auto_backup.base_dir</code> system parameter.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-4">Key Features</h2>
-    <div class="row">
-        <div class="col-md-4 mb-3"><div class="border rounded p-4 h-100"><h3 class="h5">Backup configurations</h3><p class="text-muted mb-0">Create one or more backup destinations from an Odoo menu.</p></div></div>
-        <div class="col-md-4 mb-3"><div class="border rounded p-4 h-100"><h3 class="h5">ZIP or dump</h3><p class="text-muted mb-0">Choose Odoo ZIP exports or PostgreSQL custom dump files.</p></div></div>
-        <div class="col-md-4 mb-3"><div class="border rounded p-4 h-100"><h3 class="h5">Server-side storage</h3><p class="text-muted mb-0">Store backup files in an administrator-controlled directory.</p></div></div>
-    </div>
+  <h2 class="h3 fw-bold mb-4">How it works</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">1. Create a configuration</h3><p class="text-muted mb-0">Open Settings &gt; Technical &gt; Auto Backup and set a name, a backup directory and a format (Zip or Dump).</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">2. Enable the scheduled action</h3><p class="text-muted mb-0">Open Settings &gt; Technical &gt; Scheduled Actions, select Automatic Database Backup and enable it. The action is created inactive.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Let it run</h3><p class="text-muted mb-0">Backups are written as &lt;database&gt;_&lt;YYYYMMDD_HHMMSS&gt;.&lt;zip|dump&gt; inside the chosen folder. Copy them off the server or archive them as needed.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <div class="row">
-        <div class="col-lg-6 mb-4"><img class="img-fluid rounded border" src="backup_schedule.png" alt="Backup schedule configuration"/></div>
-        <div class="col-lg-6 mb-4"><img class="img-fluid rounded border" src="backup_history.png" alt="Backup history overview"/></div>
+  <h2 class="h3 fw-bold mb-4">Screenshots</h2>
+  <div class="mb-4 text-center">
+    <img class="img-fluid rounded-4 border shadow-sm" src="auto_backup_overview.png" alt="Auto Backup overview: backup configurations in Odoo 20 Settings"/>
+    <p class="text-muted small mt-2 mb-0">Auto Backup in Odoo 20: backup configurations saved in Settings</p>
+  </div>
+  <div class="row">
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="backup_configurations.png" alt="Backup Configuration list with Daily ZIP backup and Weekly database dump"/>
+      <p class="text-muted small mt-2 mb-0">Backup Configuration in Odoo 20: a Daily ZIP backup and a Weekly database dump, each with its own folder and format.</p>
     </div>
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="backup_form.png" alt="Backup configuration form with name, backup directory and format"/>
+      <p class="text-muted small mt-2 mb-0">A backup configuration: name, backup directory and format (Zip or Dump).</p>
+    </div>
+    <div class="col-lg-10 mx-auto mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="scheduled_action.png" alt="Scheduled Actions list showing the Automatic Database Backup action"/>
+      <p class="text-muted small mt-2 mb-0">The module creates the Automatic Database Backup scheduled action with a one-day interval. It is inactive by default; enable it to run backups automatically.</p>
+    </div>
+  </div>
 </section>
 
-<section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-3">Operational Notice</h2>
-    <p class="text-muted">The server must have permission to write to the selected backup directory. PostgreSQL dump backups require the server environment to provide the `pg_dump` command.</p>
+<section class="container pb-5">
+  <div class="border rounded-4 p-4 bg-light">
+    <h2 class="h5 fw-bold mb-3">Good to know</h2>
+    <ul class="mb-0">
+      <li class="mb-2">The Automatic Database Backup scheduled action is created inactive. Enable it in Settings &gt; Technical &gt; Scheduled Actions (turn on developer mode if the Technical menu is not shown).</li>
+      <li class="mb-2">The menu lives under Settings &gt; Technical &gt; Auto Backup; only Settings administrators can manage backup configurations.</li>
+      <li class="mb-2">ZIP uses Odoo's built-in database dump. Dump format calls <code>pg_dump</code>, which must be installed and able to connect to the database with the Odoo process environment; in a Docker setup where PostgreSQL runs in another container, set <code>PGHOST</code>, <code>PGUSER</code> and <code>PGPASSWORD</code> for the Odoo service.</li>
+      <li class="mb-2">Backup folders must stay inside <code>auto_backup.base_dir</code> (default <code>/var/lib/odoo/backups</code>).</li>
+      <li class="mb-2">No automatic cleanup: old backup files stay in the folder until you remove or archive them.</li>
+      <li class="mb-2">Requires Odoo 20.0.</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data.</li>
+    </ul>
+  </div>
 </section>

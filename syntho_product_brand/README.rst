@@ -1,34 +1,23 @@
-Syntho Product Brand
-====================
+Product Brand
+=============
 
-**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
-Add a Brand field to your products and organise your catalog by brand.
+Organize your product catalog by brand: create brand records with logos and
+descriptions, and choose a brand on every product form.
 
 Features
 --------
 
-- Dedicated Brand model with name and description
-- Brand field on Product Templates
-- Filter and group products by brand in list views
-- Role-based access: all internal users read; admins manage
+- Brand model with name, description and logo image
+- Brand field on product templates, shown under General Information after
+  Product Category
+- Managed from Sales > Products > Product Brands
+- All internal users can read brands; Settings administrators create and edit
+  them
 
-Installation
+Requirements
 ------------
 
-1. Copy ``syntho_product_brand`` to your addons path
-2. Restart Odoo and update the app list
-3. Install **Syntho Product Brand**
-4. Go to **Sales → Configuration → Product Brands** to create brands, then
-   assign them on product forms
-
-Dependencies
-------------
-
-- ``product``
-- ``sale``
-
-Credits
--------
-
-**Author:** SynthoERP — https://www.synthoerp.com/
+Odoo 20.0 with Sales (``sale``) and the standard Products (``product``)
+module installed.

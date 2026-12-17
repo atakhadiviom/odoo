@@ -1,17 +1,32 @@
 {
     'name': 'Product Brand',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'summary': 'Organize products with brand records and logos',
     'description': """
 Product Brand
 =============
 
-A very common request from Odoo users is to organize products by Brand.
-This module adds a Brand model and links it to Product Templates.
-    """,
-    'author': 'SynthoERP',
+Organize your product catalog by brand. This module adds brand records with a
+name, description and logo, and a Brand field on product forms.
+
+Features
+--------
+* Create brand records with a brand name, description and logo image
+* Assign a brand on the product form (General Information tab, after Product
+  Category)
+* Browse and manage brands from Sales > Products > Product Brands
+* All internal users can read brands; Settings administrators create and edit
+  them
+* No external service or configuration
+
+Example: in the demo catalog, Forma is assigned to the Ergonomic Office Chair,
+Oakline to the Oak Study Desk and Lumen to the Brass Table Lamp.
+
+Requirements: Odoo 20.0 with Sales (sale) and Products (product) installed.
+""",
+    'author': 'atakhadivi.com',
     'category': 'Sales/Sales',
-    'website': 'https://www.synthoerp.com/',
+    'website': 'https://atakhadivi.com/',
     'depends': ['product', 'sale'],
     'data': [
         'security/ir.access.csv',
@@ -19,8 +34,9 @@ This module adds a Brand model and links it to Product Templates.
         'views/product_template_views.xml',
     ],
     'images': [
-        'static/description/banner.png',
-        'static/description/brand_catalog.png',
+        'static/description/product_brand_overview.png',
+        'static/description/brand_list.png',
+        'static/description/brand_form.png',
         'static/description/product_brand_field.png',
     ],
     'installable': True,

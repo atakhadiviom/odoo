@@ -1,33 +1,39 @@
-Syntho Auto Backup
-==================
+Auto Backup
+===========
 
-**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
-Automatically back up your Odoo database on a configurable schedule.
+Schedule automatic backups of your Odoo database to a folder on your server,
+in Odoo ZIP format or as a PostgreSQL custom dump.
 
 Features
 --------
 
-- Scheduled backups via Odoo cron job (any frequency)
-- Configurable local storage path
-- ``zip`` (full) or ``dump`` (SQL-only) backup formats
-- Automatic retention / cleanup of old backups
-- Manual on-demand backup from the Admin UI
+- Auto Backup configurations under Settings (name, backup directory, format)
+- Zip format uses Odoo's built-in database dump
+- Dump format runs ``pg_dump`` in custom format (database only)
+- Backup directories are restricted to ``auto_backup.base_dir``
+  (default ``/var/lib/odoo/backups``)
+- Files are written as ``<database>_<YYYYMMDD_HHMMSS>.<zip|dump>``
 
-Installation
+Setup
+-----
+
+1. Open Settings > Technical > Auto Backup and create a configuration.
+2. Open Settings > Technical > Scheduled Actions, select "Automatic Database
+   Backup" and enable it. The scheduled action is created inactive.
+3. Make sure the Odoo process can write to the backup folder. For Dump format,
+   ``pg_dump`` must be installed and able to connect to the database.
+
+Notes
+-----
+
+- Old backups are not deleted automatically.
+- In Docker setups where Odoo and PostgreSQL are separate containers, set
+  ``PGHOST``, ``PGUSER`` and ``PGPASSWORD`` for the Odoo service so
+  ``pg_dump`` can connect.
+
+Requirements
 ------------
 
-1. Copy ``syntho_auto_backup`` to your addons path
-2. Restart Odoo and update the app list
-3. Install **Syntho Auto Backup**
-4. Configure your schedule and storage path under **Settings → Auto Backup**
-
-Dependencies
-------------
-
-- ``base``
-
-Credits
--------
-
-**Author:** SynthoERP — https://www.synthoerp.com/
+Odoo 20.0.

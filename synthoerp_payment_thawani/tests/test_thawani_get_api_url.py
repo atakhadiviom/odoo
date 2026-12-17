@@ -12,26 +12,26 @@ class TestThawaniGetApiUrl(TransactionCase):
         self.provider._thawani_get_api_url = PaymentProvider._thawani_get_api_url.__get__(self.provider, PaymentProvider)
 
     def test_thawani_get_api_url_test_env_defaults(self):
-        self.provider.state = "test"
+        self.provider.is_live = False
         url = self.provider._thawani_get_api_url()
         self.assertEqual(url, "https://uatcheckout.thawani.om/api/v1")
 
     def test_thawani_get_api_url_prod_env_defaults(self):
-        self.provider.state = "enabled"
+        self.provider.is_live = True
         url = self.provider._thawani_get_api_url()
         self.assertEqual(url, "https://checkout.thawani.om/api/v1")
 
     def test_thawani_get_api_url_no_version(self):
-        self.provider.state = "test"
+        self.provider.is_live = False
         url = self.provider._thawani_get_api_url(version=False)
         self.assertEqual(url, "https://uatcheckout.thawani.om/api")
 
     def test_thawani_get_api_url_no_api_keyword(self):
-        self.provider.state = "test"
+        self.provider.is_live = False
         url = self.provider._thawani_get_api_url(api_keyword=False)
         self.assertEqual(url, "https://uatcheckout.thawani.om/v1")
 
     def test_thawani_get_api_url_no_version_no_api_keyword(self):
-        self.provider.state = "test"
+        self.provider.is_live = False
         url = self.provider._thawani_get_api_url(version=False, api_keyword=False)
         self.assertEqual(url, "https://uatcheckout.thawani.om")

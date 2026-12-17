@@ -1,33 +1,62 @@
 <section class="container py-5">
-    <div class="row align-items-center">
-        <div class="col-lg-6">
-            <h1 class="display-4 font-weight-bold mb-3">Product Brand</h1>
-            <p class="lead text-muted mb-4">
-                Add brand records, logos, and product links to organize your Odoo product catalog.
-            </p>
-            <div class="row">
-                <div class="col-md-6 mb-3"><div class="border rounded p-3 h-100"><h3 class="h5 mb-2">Brand catalog</h3><p class="mb-0 text-muted">Create reusable brand records with descriptions and logos.</p></div></div>
-                <div class="col-md-6 mb-3"><div class="border rounded p-3 h-100"><h3 class="h5 mb-2">Product field</h3><p class="mb-0 text-muted">Assign a brand directly on the product template form.</p></div></div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <img class="img-fluid rounded border" src="banner.png" alt="Product brand overview"/>
-        </div>
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="icon.png" width="56" height="56" class="rounded-3 border bg-white" alt="Product Brand icon"/>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Odoo 20.0</span>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Sales</span>
+      </div>
+      <h1 class="display-6 fw-bold mb-3">Product Brand</h1>
+      <p class="lead text-muted mb-0">Organize your catalog by brand: create brand records with logos and descriptions, and choose a brand on every product form.</p>
     </div>
+  </div>
+</section>
+
+<section class="container pb-2">
+  <h2 class="h3 fw-bold mb-4">Key features</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Brand records</h3><p class="text-muted mb-0">Brand name, description and logo image.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Brand field on products</h3><p class="text-muted mb-0">Assign a brand on the product form under General Information, right after Product Category.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Sales menu</h3><p class="text-muted mb-0">Manage brands from Sales &gt; Products &gt; Product Brands.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-4">Key Features</h2>
-    <div class="row">
-        <div class="col-md-4 mb-3"><div class="border rounded p-4 h-100"><h3 class="h5">Brand records</h3><p class="text-muted mb-0">Manage brand names, descriptions, and logo images.</p></div></div>
-        <div class="col-md-4 mb-3"><div class="border rounded p-4 h-100"><h3 class="h5">Product organization</h3><p class="text-muted mb-0">Group product templates by brand for cleaner catalogs.</p></div></div>
-        <div class="col-md-4 mb-3"><div class="border rounded p-4 h-100"><h3 class="h5">Sales menu access</h3><p class="text-muted mb-0">Access brands from the Sales product catalog menu.</p></div></div>
-    </div>
+  <h2 class="h3 fw-bold mb-3">Example</h2>
+  <p class="text-muted">In the demo catalog, Forma is assigned to the Ergonomic Office Chair, Oakline to the Oak Study Desk and Lumen to the Brass Table Lamp. Open any product form to change its brand from the Brand field.</p>
 </section>
 
 <section class="container py-4">
-    <div class="row">
-        <div class="col-lg-6 mb-4"><img class="img-fluid rounded border" src="brand_catalog.png" alt="Brand catalog"/></div>
-        <div class="col-lg-6 mb-4"><img class="img-fluid rounded border" src="product_brand_field.png" alt="Product brand field"/></div>
+  <h2 class="h3 fw-bold mb-4">Screenshots</h2>
+  <div class="mb-4 text-center">
+    <img class="img-fluid rounded-4 border shadow-sm" src="product_brand_overview.png" alt="Product Brand overview: the Brand field on an Odoo 20 product form"/>
+    <p class="text-muted small mt-2 mb-0">Product Brand in Odoo 20: the Brand field on the product form</p>
+  </div>
+  <div class="row">
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="brand_list.png" alt="Product Brands list with Forma, Oakline and Lumen"/>
+      <p class="text-muted small mt-2 mb-0">Product Brands list in Odoo 20 Sales: Forma, Oakline and Lumen.</p>
     </div>
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="brand_form.png" alt="Brand form with logo, name and description"/>
+      <p class="text-muted small mt-2 mb-0">A brand record with its logo, name and description.</p>
+    </div>
+    <div class="col-lg-10 mx-auto mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="product_brand_field.png" alt="Product form with Brand field set to Forma"/>
+      <p class="text-muted small mt-2 mb-0">The Brand field on the Ergonomic Office Chair product form, set to Forma.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="border rounded-4 p-4 bg-light">
+    <h2 class="h5 fw-bold mb-3">Good to know</h2>
+    <ul class="mb-0">
+      <li class="mb-2">The brand is stored on the product template, so every variant of a product shares the same brand.</li>
+      <li class="mb-2">All internal users can read brands; creating and editing brand records is limited to Settings administrators.</li>
+      <li class="mb-2">Brands are managed from Sales &gt; Products &gt; Product Brands.</li>
+      <li class="mb-2">Requires Odoo 20.0 with Sales (<code>sale</code>) and the standard Products (<code>product</code>) module installed.</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (fictitious brands, products and prices).</li>
+    </ul>
+  </div>
 </section>

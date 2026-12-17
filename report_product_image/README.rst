@@ -1,31 +1,27 @@
 Product Images on Reports
 =========================
 
-**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
-Display product thumbnail images on PDF reports — quotations, sales orders,
-customer invoices, and purchase orders.
+Show product thumbnail images on quotations, sales orders, customer invoices
+and purchase orders.
 
 Features
 --------
 
-- Product images on Sale Order / Quotation PDF reports
-- Product images on Customer Invoice PDF reports
-- Product images on Purchase Order PDF reports
-- Graceful fallback when a product has no image
-- Lightweight: pure QWeb template inheritance, no new models or Python code
+- Adds an Image column to Sale Order / Quotation PDF reports
+- Adds an Image column to Customer Invoice PDF reports
+- Adds an Image column to Purchase Order PDF reports
+- Products without an image print with an empty image cell
+- Pure QWeb template inheritance: no new models or Python code
 
-Installation
+Video tutorial
+--------------
+
+https://www.youtube.com/watch?v=uS4L8OblbNI
+
+Requirements
 ------------
 
-1. Copy ``report_product_image`` to your addons path
-2. Restart Odoo and update the app list
-3. Install **Product Images on Reports**
-4. Print any quotation, invoice, or purchase order — images appear automatically
-
-Dependencies
-------------
-
-- ``sale``
-- ``account``
-- ``purchase``
+Odoo 20.0 with Sales (``sale``), Invoicing (``account``) and Purchase
+(``purchase``) installed.

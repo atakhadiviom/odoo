@@ -1,36 +1,22 @@
-Barcode Nomenclature Enable
-===========================
+Barcode Nomenclature
+====================
 
-**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
-Unlocks the hidden **Barcode Nomenclature** menu in Odoo 20 Community Edition,
-giving Inventory Managers full CRUD access to nomenclature rules without
-requiring developer mode or any technical tricks.
+Manage the barcode rules Odoo uses to read product, weight, price and custom
+barcodes, right from the Home Menu, without developer mode or technical
+settings.
 
 Features
 --------
 
-- Exposes **Inventory → Configuration → Products → Barcode Nomenclatures**
-- Full create / edit / delete access for Inventory Managers
-- Supports weight barcodes (prefix 20, 21), price barcodes (prefix 23), and custom rules
-- Compatible with the built-in GS1 Nomenclature module
-- Zero footprint: one XML file, no Python code, no database changes
+- Barcode Nomenclatures menu in the Home Menu for Inventory Managers
+- Create, edit, reorder and delete nomenclatures and their rules
+- Standard EAN-13, weight, price, customer, cashier, location, package, lot
+  and product barcode rules, plus custom prefix rules
+- Works alongside the built-in GS1 nomenclature
 
-Installation
+Requirements
 ------------
 
-1. Copy ``barcode_nomenclature_enable`` to your addons path
-2. Restart Odoo and update the app list
-3. Install **Barcode Nomenclature Enable**
-4. Go to **Inventory → Configuration → Products → Barcode Nomenclatures**
-
-Dependencies
-------------
-
-- ``barcodes``
-- ``stock``
-
-Credits
--------
-
-**Author:** SynthoERP — https://www.synthoerp.com/
+Odoo 20.0 with Inventory (``stock``) and Barcodes installed.

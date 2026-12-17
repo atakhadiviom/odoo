@@ -1,33 +1,38 @@
 {
     'name': 'Unique Product Ref',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'summary': 'Prevent duplicate product internal references',
     'description': """
 Product Unique Internal Reference
 =================================
 
-A frequent request on Reddit and from Odoo users is to prevent duplicate Internal References (SKUs) across products.
-This module enforces that every product must have a unique internal reference (default_code), while still allowing empty/blank references if desired.
+Prevent two products from sharing the same Internal Reference (SKU), so
+product references stay reliable for searching, reporting and integrations.
 
 Features
 --------
-* Enforces uniqueness for the Internal Reference (default_code) field on Product Templates.
-* Enforces uniqueness for the Internal Reference (default_code) field on Product Variants.
-* Avoids unique constraint errors when the field is left empty or False.
+* Enforces a unique Internal Reference (default_code) on product variants
+* Also blocks duplicates inside the same save batch
+* Empty references are allowed: products without a SKU are not affected
+* Raises a Validation Error naming the duplicated reference when saving a
+  duplicate
 
-Use Cases
----------
-* Maintaining a strict, clean catalog where no two products share the same SKU.
-* Preventing user errors during data entry.
-    """,
-    'author': 'SynthoERP',
+How it works
+------------
+1. Each product keeps its own Internal Reference, for example CH-01.
+2. Saving another product with the same reference raises a Validation Error.
+3. Change the reference to a new unique value or leave it empty to save.
+
+Requires Odoo 20.0 with the standard Products (product) module.
+""",
+    'author': 'atakhadivi.com',
     'category': 'Sales/Sales',
-    'website': 'https://www.synthoerp.com/',
+    'website': 'https://atakhadivi.com/',
     'depends': ['product'],
     'images': [
-        'static/description/banner.png',
-        'static/description/reference_validation.png',
-        'static/description/quality_summary.png',
+        'static/description/unique_reference_overview.png',
+        'static/description/products_list.png',
+        'static/description/duplicate_error.png',
     ],
     'installable': True,
     'auto_install': False,

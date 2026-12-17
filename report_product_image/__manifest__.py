@@ -1,31 +1,30 @@
 {
     'name': 'Product Images on Reports',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'summary': 'Show product images on quotations, invoices, and purchase orders',
     'description': """
 Product Images on Reports
 =========================
 
-Display product thumbnail images on PDF reports — quotations, sales orders,
-customer invoices, and purchase orders — so your documents are more visual
-and easier for customers and vendors to verify at a glance.
+Show product thumbnail images on the PDF documents you send to customers and
+vendors: quotations and sales orders, customer invoices, and purchase orders.
 
 Features
 --------
-* Adds a product image column to Sale Order / Quotation PDF reports
-* Adds a product image column to Customer Invoice PDF reports
-* Adds a product image column to Purchase Order PDF reports
-* Falls back gracefully if a product has no image (no broken placeholder)
-* Lightweight: pure QWeb template inheritance, no new models or Python code
+* Adds an Image column to Quotation / Sale Order PDF reports
+* Adds an Image column to Customer Invoice PDF reports
+* Adds an Image column to Purchase Order PDF reports
+* Prints the image stored on the product; products without an image print
+  with an empty image cell
+* Pure QWeb template inheritance: no new models, menus or configuration
 
-Use Cases
----------
-* Send professional, image-rich quotations to customers
-* Include product photos on invoices to reduce disputes
-* Verify the correct items on purchase orders at a glance
-    """,
-    'author': 'SynthoERP',
-    'website': 'https://www.synthoerp.com/',
+Video tutorial: https://www.youtube.com/watch?v=uS4L8OblbNI
+
+Requirements: Odoo 20.0 with Sales (sale), Invoicing (account) and Purchase
+(purchase) installed. Product images are taken from the product form.
+""",
+    'author': 'atakhadivi.com',
+    'website': 'https://atakhadivi.com/',
     'category': 'Sales/Sales',
     'depends': ['sale', 'account', 'purchase'],
     'data': [
@@ -35,13 +34,14 @@ Use Cases
     ],
     'assets': {
         'web.report_assets_common': [
-            'report_product_image/static/src/css/report_product_image.css',
-        ],
+        'report_product_image/static/src/css/report_product_image.css',
+    ],
     },
     'images': [
-        'static/description/banner.png',
-        'static/description/quotation_report.png',
-        'static/description/document_reports.png',
+        'static/description/product_images_overview.png',
+        'static/description/quotation_pdf.png',
+        'static/description/invoice_pdf.png',
+        'static/description/purchase_order_pdf.png',
     ],
     'installable': True,
     'auto_install': False,

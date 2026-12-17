@@ -1,32 +1,19 @@
-Syntho Unique Product Reference
-================================
+Product Unique Internal Reference
+=================================
 
-**Version:** 20.0.1.0.0 | **License:** LGPL-3 | **Author:** SynthoERP
+**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
-Enforce unique Internal References (SKUs) across all products and variants.
+Prevent two products from sharing the same Internal Reference (SKU).
 
 Features
 --------
 
-- Validates uniqueness of ``default_code`` on Product Variants
-- Raises a clear validation error on duplicate entries
-- Allows empty / blank references (uniqueness only applies when set)
-- No new models, no XML data files — pure Python constraint
+- Enforces a unique Internal Reference (``default_code``) on product variants
+- Also blocks duplicates inside the same save batch
+- Empty references are allowed
+- Raises a Validation Error naming the duplicated reference
 
-Installation
+Requirements
 ------------
 
-1. Copy ``syntho_product_unique_reference`` to your addons path
-2. Restart Odoo and update the app list
-3. Install **Syntho Unique Prod Ref**
-4. Any attempt to save a duplicate Internal Reference will now be blocked
-
-Dependencies
-------------
-
-- ``product``
-
-Credits
--------
-
-**Author:** SynthoERP — https://www.synthoerp.com/
+Odoo 20.0 with the standard Products (``product``) module.

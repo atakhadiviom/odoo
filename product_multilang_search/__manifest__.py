@@ -1,24 +1,44 @@
 {
     'name': 'Product Multilang Search',
-    'version': '20.0.1.0.0',
-    'summary': 'Search products by name in any installed language on order lines.',
+    'version': '20.0.1.1.0',
+    'summary': 'Search products by translated name on quotations, purchase orders and more',
     'description': """
 Product Multi-Language Search
 =============================
 
-Extends product name search so users can find products when typing a translated
-name (e.g. Arabic) while the UI is in another language (e.g. English).
+Find products on order lines and other product fields even when you type a
+translated product name in a different language than the user interface.
 
-Applies to purchase orders, sales orders, and any screen that uses the product
-Many2one search. No configuration required after install.
-    """,
-    'author': 'SynthoERP',
+For example, with the interface in English, typing the Arabic word for
+"chair" on a quotation line still returns the chair products. The search
+checks the active language first, then every other installed and active
+language, removes duplicates and keeps current-language matches at the top.
+
+Features
+--------
+* Extends product search (product.template and product.product) for every
+  screen that searches products, including sales order lines and purchase
+  order lines
+* Matches translated product names from all installed and active languages
+* Keeps matches in the current interface language first
+* No configuration after install; uses standard Odoo translations
+
+Example: a product is named "Ergonomic Office Chair" in English and has an
+Arabic translation. With the interface in English, typing the Arabic word
+for "chair" on a sales order line or a request for quotation finds it.
+
+Requirements: Odoo 20.0 with the standard product module. Install the target
+languages in Settings and add translated product names with the standard
+Odoo translation button on the product name.
+""",
+    'author': 'atakhadivi.com',
     'category': 'Sales/Sales',
-    'website': 'https://www.synthoerp.com/',
+    'website': 'https://atakhadivi.com/',
     'depends': ['product'],
     'images': [
-        'static/description/banner.png',
-        'static/description/screenshot_search.png',
+        'static/description/multilang_search_overview.png',
+        'static/description/quotation_arabic_search.png',
+        'static/description/purchase_arabic_search.png',
     ],
     'installable': True,
     'auto_install': False,

@@ -1,76 +1,59 @@
 <section class="container py-5">
-    <div class="row align-items-center">
-        <div class="col-lg-6">
-            <h1 class="display-4 font-weight-bold mb-3">Product Multilang Search</h1>
-            <p class="lead text-muted mb-4">
-                Find products on sales, purchase, and inventory lines when you type a translated
-                name, even if your user interface is in another language.
-            </p>
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <div class="border rounded p-3 h-100">
-                        <h3 class="h5 mb-2">Cross-language search</h3>
-                        <p class="mb-0 text-muted">Matches product names from all installed languages.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="border rounded p-3 h-100">
-                        <h3 class="h5 mb-2">Zero configuration</h3>
-                        <p class="mb-0 text-muted">Install the module and use standard product Many2one fields.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <img class="img-fluid rounded border" src="banner.png" alt="Multi-language product search overview"/>
-        </div>
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="icon.png" width="56" height="56" class="rounded-3 border bg-white" alt="Product Multilang Search icon"/>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Odoo 20.0</span>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Sales</span>
+      </div>
+      <h1 class="display-6 fw-bold mb-3">Product Multilang Search</h1>
+      <p class="lead text-muted mb-0">Find products on quotations, purchase orders and any product field by typing a translated product name, even when the interface is in another language.</p>
     </div>
+  </div>
+</section>
+
+<section class="container pb-2">
+  <h2 class="h3 fw-bold mb-4">Key features</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Cross-language search</h3><p class="text-muted mb-0">Matches product names from every installed and active language.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Current language first</h3><p class="text-muted mb-0">Matches in the active interface language stay at the top of the results.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Zero configuration</h3><p class="text-muted mb-0">Works with standard Odoo product translations; no API, key or extra setup.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-4">Key Features</h2>
-    <div class="row">
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Sales and purchase lines</h3>
-                <p class="text-muted mb-0">Works wherever Odoo searches products by name on documents.</p>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Current language first</h3>
-                <p class="text-muted mb-0">Keeps matches in the active UI language at the top of results.</p>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Community and Enterprise</h3>
-                <p class="text-muted mb-0">Depends only on the standard <em>product</em> application.</p>
-            </div>
-        </div>
-    </div>
+  <h2 class="h3 fw-bold mb-3">Example</h2>
+  <p class="text-muted">A product is named <em>Ergonomic Office Chair</em> in English and <em>&#1603;&#1585;&#1587;&#1610; &#1605;&#1603;&#1578;&#1576; &#1605;&#1585;&#1610;&#1581;</em> in Arabic. Another product is named <em>Office Chair</em> in English and <em>&#1603;&#1585;&#1587;&#1610; &#1605;&#1603;&#1578;&#1576;</em> in Arabic. With the interface in English, typing <em>&#1603;&#1585;&#1587;&#1610;</em> (chair) on a quotation line or a request for quotation finds both products and shows their English names.</p>
 </section>
 
 <section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-3">Example</h2>
-    <p class="text-muted">
-        A product is named <em>Office Chair</em> in English and
-        <em>&#1586;&#1593;&#1601;&#1585;&#1575;&#1606; &#1601;&#1575;&#1582;&#1585;</em> in Arabic.
-        With the UI in English, typing <em>&#1586;&#1593;&#1601;&#1585;&#1575;&#1606;</em> on a sales order line still finds the product.
-    </p>
-    <div class="row">
-        <div class="col-lg-12 mb-4">
-            <img class="img-fluid rounded border" src="screenshot_search.png" alt="Arabic product name search in English UI"/>
-        </div>
+  <h2 class="h3 fw-bold mb-4">Screenshots</h2>
+  <div class="mb-4 text-center">
+    <img class="img-fluid rounded-4 border shadow-sm" src="multilang_search_overview.png" alt="Product Multilang Search overview: Arabic product search in an English Odoo 20 quotation"/>
+    <p class="text-muted small mt-2 mb-0">Product Multilang Search in Odoo 20: Arabic product search in an English sales quotation</p>
+  </div>
+  <div class="row">
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="quotation_arabic_search.png" alt="Arabic product search on an English sales quotation"/>
+      <p class="text-muted small mt-2 mb-0">Sales quotation with the interface in English: typing the Arabic word &#1603;&#1585;&#1587;&#1610; (chair) finds Office Chair and Ergonomic Office Chair.</p>
     </div>
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="purchase_arabic_search.png" alt="Arabic product search on a request for quotation"/>
+      <p class="text-muted small mt-2 mb-0">The same cross-language search on a request for quotation: typing &#1603;&#1585;&#1587;&#1610; finds Ergonomic Office Chair (CH-01).</p>
+    </div>
+  </div>
 </section>
 
-<section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-3">Requirements</h2>
-    <ul class="text-muted">
-        <li>Odoo 20.0</li>
-        <li>Translated product names on products (standard Odoo translations)</li>
-        <li>Target languages installed and active in Settings</li>
+<section class="container pb-5">
+  <div class="border rounded-4 p-4 bg-light">
+    <h2 class="h5 fw-bold mb-3">Good to know</h2>
+    <ul class="mb-0">
+      <li class="mb-2">Works wherever Odoo searches products by name, including sales order lines, purchase order lines and other product lookups.</li>
+      <li class="mb-2">Add translations with the standard Odoo translation button on the product name; the language must be installed and active.</li>
+      <li class="mb-2">Only installed and active languages are searched; matches in the current interface language stay first and duplicates are removed.</li>
+      <li class="mb-2">No external API, activation key or subscription is required.</li>
+      <li class="mb-2">Requires Odoo 20.0 and the standard Product module (<code>product</code>).</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (fictitious products).</li>
     </ul>
-    <p class="text-muted mb-0">No external API, activation key, or subscription is required.</p>
+  </div>
 </section>

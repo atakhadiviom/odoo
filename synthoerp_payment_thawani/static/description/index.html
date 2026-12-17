@@ -1,72 +1,68 @@
 <section class="container py-5">
-    <div class="row align-items-center">
-        <div class="col-lg-6">
-            <h1 class="display-4 font-weight-bold mb-3">Thawani Payment</h1>
-            <p class="lead text-muted mb-4">
-                Accept Thawani Pay checkout payments from Odoo eCommerce and confirm
-                transactions only after the checkout session is verified.
-            </p>
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <div class="border rounded p-3 h-100">
-                        <h3 class="h5 mb-2">Hosted checkout</h3>
-                        <p class="mb-0 text-muted">Redirect customers to Thawani Pay for card payment.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="border rounded p-3 h-100">
-                        <h3 class="h5 mb-2">Verified return</h3>
-                        <p class="mb-0 text-muted">Checks the Thawani session before Odoo confirms payment.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <img class="img-fluid rounded border" src="banner.png" alt="Thawani payment overview"/>
-        </div>
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="icon.png" width="56" height="56" class="rounded-3 border bg-white" alt="Thawani Payment icon"/>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Odoo 20.0</span>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Invoicing</span>
+      </div>
+      <h1 class="display-6 fw-bold mb-3">Thawani Payment</h1>
+      <p class="lead text-muted mb-0">Accept Thawani Pay payments on your Odoo eCommerce website: Thawani hosts the checkout, and Odoo verifies the session before confirming the payment.</p>
     </div>
+  </div>
+</section>
+
+<section class="container pb-2">
+  <h2 class="h3 fw-bold mb-4">Key features</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Thawani payment provider</h3><p class="text-muted mb-0">Adds Thawani to Invoicing &gt; Configuration &gt; Payment Providers with fields for your Secret Key and Publishable Key.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Hosted checkout</h3><p class="text-muted mb-0">Customers pay on Thawani Pay: <code>checkout.thawani.om</code> in live mode, <code>uatcheckout.thawani.om</code> in test mode.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Verified status</h3><p class="text-muted mb-0">Odoo checks the checkout session with Thawani before setting the transaction to done, canceled or failed.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-4">Key Features</h2>
-    <div class="row">
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Payment provider setup</h3>
-                <p class="text-muted mb-0">Adds Thawani as an Odoo payment provider with secure credential fields.</p>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">OMR checkout session</h3>
-                <p class="text-muted mb-0">Creates Thawani checkout sessions with order reference and total amount.</p>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Odoo status update</h3>
-                <p class="text-muted mb-0">Maps verified Thawani payment statuses to Odoo transaction states.</p>
-            </div>
-        </div>
-    </div>
+  <h2 class="h3 fw-bold mb-4">How it works</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">1. Enter your keys</h3><p class="text-muted mb-0">Open the Thawani provider in Invoicing &gt; Configuration &gt; Payment Providers and enter the Secret Key and Publishable Key from your Thawani merchant account.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">2. Choose test or live</h3><p class="text-muted mb-0">Keep Live unchecked while you test against the Thawani UAT environment, then switch to Live and publish the provider when you are ready.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Customer pays</h3><p class="text-muted mb-0">At checkout Odoo creates a Thawani session for the transaction reference and amount in OMR, sends the customer to Thawani Pay, and verifies the session on return.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <div class="row">
-        <div class="col-lg-6 mb-4">
-            <img class="img-fluid rounded border" src="provider_settings.png" alt="Thawani provider configuration"/>
-        </div>
-        <div class="col-lg-6 mb-4">
-            <img class="img-fluid rounded border" src="payment_flow.png" alt="Thawani checkout flow"/>
-        </div>
+  <h2 class="h3 fw-bold mb-4">Screenshots</h2>
+  <div class="mb-4 text-center">
+    <img class="img-fluid rounded-4 border shadow-sm" src="thawani_payment_overview.png" alt="Thawani Payment overview: provider configuration in Odoo 20"/>
+    <p class="text-muted small mt-2 mb-0">Thawani Payment in Odoo 20: provider configuration with masked credentials</p>
+  </div>
+  <div class="row">
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="payment_providers.png" alt="Payment Providers list showing Thawani in Odoo 20"/>
+      <p class="text-muted small mt-2 mb-0">Payment Providers in Odoo 20: Thawani appears with the other payment providers (shown in test mode, unpublished).</p>
     </div>
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="thawani_credentials.png" alt="Thawani provider configuration with masked Secret Key and Publishable Key fields"/>
+      <p class="text-muted small mt-2 mb-0">Thawani provider configuration: masked Secret Key and Publishable Key fields, TEST MODE ribbon and Live switch.</p>
+    </div>
+    <div class="col-lg-10 mx-auto mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="thawani_payment_methods.png" alt="Thawani provider Payment Methods tab showing the Card method"/>
+      <p class="text-muted small mt-2 mb-0">The Card payment method included with the Thawani provider.</p>
+    </div>
+  </div>
 </section>
 
-<section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-3">External Service Notice</h2>
-    <p class="text-muted">
-        This module sends checkout data to Thawani Pay, including the transaction reference,
-        order total, customer name, and sale order reference when available. A valid Thawani
-        merchant account, secret key, and publishable key are required.
-    </p>
+<section class="container pb-5">
+  <div class="border rounded-4 p-4 bg-light">
+    <h2 class="h5 fw-bold mb-3">Good to know</h2>
+    <ul class="mb-0">
+      <li class="mb-2">Data sent to Thawani: the checkout session request includes the transaction reference, order amount (converted to OMR), customer name and the related sale order reference when available.</li>
+      <li class="mb-2">Requirements: Odoo 20.0 with Invoicing (<code>account</code>), Payment (<code>payment</code>) and eCommerce (<code>website_sale</code>) installed, OMR active as a currency, and a Thawani merchant account with a Secret Key and Publishable Key.</li>
+      <li class="mb-2">The provider is installed unpublished in test mode. Enter your own keys on the provider form, then publish it when you are ready to accept payments.</li>
+      <li class="mb-2">Test mode (Live unchecked) sends requests to the Thawani UAT environment <code>https://uatcheckout.thawani.om</code>; Live mode uses <code>https://checkout.thawani.om</code>.</li>
+      <li class="mb-2">The cards accepted are those enabled on your Thawani merchant account; the module includes the Card payment method.</li>
+      <li class="mb-2">Live payments were not tested with real merchant credentials in our demo environment; test your checkout with your own Thawani test keys before going live.</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (masked test credentials, unpublished provider).</li>
+    </ul>
+  </div>
 </section>

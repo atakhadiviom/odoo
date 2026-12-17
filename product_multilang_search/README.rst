@@ -1,14 +1,23 @@
 Product Multi-Language Search
 =============================
 
-Search products by translated names on order lines and any product Many2one, regardless of the user's UI language.
+**Version:** 20.0.1.1.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
-Installation
+Search products by translated names on order lines and any product lookup,
+regardless of the user's interface language.
+
+Features
+--------
+
+- Extends product template and variant search to every installed and active
+  language
+- Keeps matches in the current interface language first
+- Works on sales order lines, purchase order lines and other product lookups
+- No configuration after install
+
+Requirements
 ------------
 
-Install from the Odoo Apps store or copy this module into your addons path and update the app list.
-
-License
--------
-
-LGPL-3
+Odoo 20.0 with the standard Product module (``product``). Install the target
+languages and add translated product names with the standard Odoo translation
+button.

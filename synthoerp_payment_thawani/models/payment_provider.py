@@ -18,7 +18,8 @@ class PaymentProvider(models.Model):
                                           groups="base.group_system")
 
     def _thawani_get_api_url(self, version=True, api_keyword=True):
-        if self.state == "enabled":
+        # Odoo 20 replaced the provider "state" selection with the is_live boolean.
+        if self.is_live:
             url = "https://checkout.thawani.om"
         else:  # test environment
             url = "https://uatcheckout.thawani.om"

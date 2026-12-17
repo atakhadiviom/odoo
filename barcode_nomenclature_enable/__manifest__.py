@@ -1,47 +1,47 @@
 {
     'name': 'Barcode Nomenclature',
-    'version': '20.0.1.0.0',
-    'summary': 'Manage barcode nomenclature rules from Inventory',
+    'version': '20.0.1.1.0',
+    'summary': 'Create, edit and manage barcode nomenclature rules from Inventory',
     'description': """
-Barcode Nomenclature Enable
-===========================
+Barcode Nomenclature
+====================
 
-By default, Odoo 20 Community Edition hides the **Barcode Nomenclature** menu
-under Inventory → Configuration → Products. This module makes it fully
-accessible to Inventory Managers — no developer mode or technical tricks needed.
+Manage the barcode rules Odoo uses to read product, weight, price and custom
+barcodes, right from the Home Menu, without developer mode or technical
+settings.
+
+The module adds the Barcode Nomenclatures menu for Inventory Managers and
+opens Odoo's standard nomenclature list, rule editor and rule form.
 
 Features
 --------
-* Exposes **Inventory > Configuration > Products > Barcode Nomenclatures**
-* Full CRUD access: create, edit, and delete nomenclatures and their rules
-* Supports standard EAN-13 weight barcodes (prefix 21), price barcodes (prefix 23),
-  and any custom prefix rules you define
-* Compatible with scale-generated weight barcodes used in POS
-* Works alongside the built-in GS1 Nomenclature (barcodes_gs1_nomenclature)
+* Barcode Nomenclatures menu in the Home Menu for Inventory Managers
+* Create, edit, reorder and delete nomenclatures and their rules from Odoo
+* Works with standard EAN-13, weight (prefix 21), price (prefix 23), customer,
+  cashier, location, package, lot and product barcode rules
+* Add custom prefix rules for your own scales or in-store labels
+* Works alongside the built-in GS1 nomenclature and other barcode modules
 
-Use Cases
----------
-* Add custom weight barcode rules for your weighing scale (e.g. prefix 20)
-* Define price-embedded barcodes for variable-price products
-* Manage multiple nomenclatures for different warehouses or POS terminals
-* Test and validate barcode rules before deploying to production
-
-Installation
+How it works
 ------------
-1. Copy the module to your custom addons path
-2. Update the app list
-3. Install **Barcode Nomenclature Enable**
-4. Go to Inventory > Configuration > Products > Barcode Nomenclatures
-    """,
-    'author': 'SynthoERP',
-    'website': 'https://www.synthoerp.com/',
+1. Open Barcode Nomenclatures from the Home Menu.
+2. Open a nomenclature such as Default Nomenclature, or create a new one.
+3. Edit a rule or add a line with its name, sequence, type, encoding and
+   barcode pattern.
+
+Requirements: Odoo 20.0 with Inventory (stock) and Barcodes installed; the
+menu is shown to Inventory Managers.
+""",
+    'author': 'atakhadivi.com',
+    'website': 'https://atakhadivi.com/',
     'category': 'Inventory',
     'depends': ['barcodes', 'stock'],
     'data': ['views/menu_views.xml'],
     'images': [
-        'static/description/banner.png',
-        'static/description/rule_management.png',
-        'static/description/scale_barcodes.png',
+        'static/description/barcode_nomenclature_overview.png',
+        'static/description/nomenclatures_list.png',
+        'static/description/nomenclature_rules.png',
+        'static/description/edit_weight_rule.png',
     ],
     'installable': True,
     'auto_install': False,
