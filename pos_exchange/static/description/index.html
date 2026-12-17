@@ -1,63 +1,61 @@
 <section class="container py-5">
-    <div class="row align-items-center">
-        <div class="col-lg-6">
-            <h1 class="display-4 font-weight-bold mb-3">POS Exchange</h1>
-            <p class="lead text-muted mb-4">
-                Handle in-place exchanges in Point of Sale by adding replacement items
-                to refund receipts and settling the net amount in one payment.
-            </p>
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <div class="border rounded p-3 h-100">
-                        <h3 class="h5 mb-2">One receipt</h3>
-                        <p class="mb-0 text-muted">Refunded and replacement products stay together.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <div class="border rounded p-3 h-100">
-                        <h3 class="h5 mb-2">Net settlement</h3>
-                        <p class="mb-0 text-muted">Collect the difference or refund the balance.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <img class="img-fluid rounded border" src="banner.png" alt="POS exchange overview"/>
-        </div>
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="icon.png" width="56" height="56" class="rounded-3 border bg-white" alt="POS Exchange icon"/>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Odoo 20.0</span>
+        <span class="badge rounded-pill text-bg-light border text-muted fw-semibold">Point of Sale</span>
+      </div>
+      <h1 class="display-6 fw-bold mb-3">POS Exchange</h1>
+      <p class="lead text-muted mb-0">Handle product exchanges in Point of Sale on one refund receipt: add the replacement item, settle the net difference, and keep the returned and replacement products together.</p>
     </div>
+  </div>
+</section>
+
+<section class="container pb-2">
+  <h2 class="h3 fw-bold mb-4">Key features</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">One receipt</h3><p class="text-muted mb-0">Returned and replacement items stay on the same POS refund receipt.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Net settlement</h3><p class="text-muted mb-0">The payment screen asks only for the price difference, or refunds the balance.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-white"><h3 class="h5 fw-bold mb-2">Standard POS flow</h3><p class="text-muted mb-0">Start from a paid order with Refund, then add the replacement product before payment.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <h2 class="h3 font-weight-bold mb-4">Key Features</h2>
-    <div class="row">
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Exchange products</h3>
-                <p class="text-muted mb-0">Add replacement items to a refund receipt after a refunded line exists.</p>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Cashier-friendly flow</h3>
-                <p class="text-muted mb-0">Keep the standard POS refund flow and extend it for exchanges.</p>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="border rounded p-4 h-100">
-                <h3 class="h5">Balanced payment</h3>
-                <p class="text-muted mb-0">The POS total reflects equal, higher-value, or lower-value exchanges.</p>
-            </div>
-        </div>
-    </div>
+  <h2 class="h3 fw-bold mb-4">How it works</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">1. Open the paid order</h3><p class="text-muted mb-0">In Point of Sale, open Orders, select the paid order and click Refund.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">2. Add the replacement</h3><p class="text-muted mb-0">The returned item appears with a negative quantity. Add the replacement product to the same refund receipt.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Pay the difference</h3><p class="text-muted mb-0">The payment screen shows the net total. Equal value settles at $0; higher value collects the difference; lower value refunds the balance.</p></div></div>
+  </div>
 </section>
 
 <section class="container py-4">
-    <div class="row">
-        <div class="col-lg-6 mb-4">
-            <img class="img-fluid rounded border" src="exchange_receipt.png" alt="POS exchange receipt"/>
-        </div>
-        <div class="col-lg-6 mb-4">
-            <img class="img-fluid rounded border" src="net_payment.png" alt="POS exchange net payment"/>
-        </div>
+  <h2 class="h3 fw-bold mb-4">Screenshots</h2>
+  <div class="mb-4 text-center">
+    <img class="img-fluid rounded-4 border shadow-sm" src="pos_exchange_overview.png" alt="POS Exchange overview: refund and replace in one receipt"/>
+    <p class="text-muted small mt-2 mb-0">POS Exchange in Odoo 20 Point of Sale: returned and replacement items on one refund receipt</p>
+  </div>
+  <div class="row">
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="exchange_order.png" alt="Refund receipt with the returned chair and the replacement desk"/>
+      <p class="text-muted small mt-2 mb-0">The returned chair (-1) and the replacement desk (+1) stay on the same refund receipt. Net total: $231.00.</p>
     </div>
+    <div class="col-lg-6 mb-4 text-center">
+      <img class="img-fluid rounded-4 border shadow-sm" src="exchange_payment.png" alt="Payment screen showing the net exchange amount due"/>
+      <p class="text-muted small mt-2 mb-0">The payment screen asks only for the net difference: $231.00, instead of a separate refund and a new sale.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="border rounded-4 p-4 bg-light">
+    <h2 class="h5 fw-bold mb-3">Good to know</h2>
+    <ul class="mb-0">
+      <li class="mb-2">Example from the screenshots: a customer returns a $189 office chair and takes a $420 study desk. The refund receipt totals $231.00 and the customer pays $231.00 in one payment.</li>
+      <li class="mb-2">Requires Odoo 20.0 with Point of Sale (<code>point_of_sale</code>) installed.</li>
+      <li class="mb-2">Lightweight JavaScript patch: no new models, menus or configuration; cashiers keep the standard POS refund flow.</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (SynthoERP Demo, fictitious products).</li>
+    </ul>
+  </div>
 </section>

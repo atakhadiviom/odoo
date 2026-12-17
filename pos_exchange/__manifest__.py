@@ -1,17 +1,34 @@
 {
     'name': 'POS Exchange',
-    'version': '20.0.1.1.0',
-    'summary': 'Process POS exchanges on refund receipts',
+    'version': '20.0.1.2.0',
+    'summary': 'Exchange products in Point of Sale on one refund receipt',
     'description': """
 POS Exchange
 ============
 
-Allow cashiers to add replacement products to an active refund receipt when
-the order already contains refunded lines. The POS payment screen then settles
-the net exchange amount in one receipt.
+Let cashiers exchange a product in Point of Sale on one refund receipt instead
+of completing a separate refund and a new sale. Start a refund from a paid
+order, add the replacement product to the same receipt, and settle only the
+net price difference.
+
+Features
+--------
+* Adds replacement products to a POS refund receipt alongside the returned item
+* Payment screen shows the net amount: pay the difference, refund the balance,
+  or settle at $0 for an equal-value exchange
+* Keeps the returned and replacement items together on one receipt
+* Uses the standard POS refund flow; no new menus or configuration
+* Lightweight JavaScript patch on the POS order rule that blocks positive lines
+  on refund orders
+
+Example: a customer returns a $189 office chair and takes a $420 study desk.
+The same refund receipt totals $231.00 and the customer pays $231.00.
+
+Requirements: Odoo 20.0 with Point of Sale (point_of_sale).
     """,
     'category': 'Point of Sale',
-    'author': 'SynthoERP',
+    'author': 'atakhadivi.com',
+    'website': 'https://atakhadivi.com/',
     'depends': ['point_of_sale'],
     'license': 'LGPL-3',
     'assets': {
@@ -20,9 +37,9 @@ the net exchange amount in one receipt.
         ],
     },
     'images': [
-        'static/description/banner.png',
-        'static/description/exchange_receipt.png',
-        'static/description/net_payment.png',
+        'static/description/pos_exchange_overview.png',
+        'static/description/exchange_order.png',
+        'static/description/exchange_payment.png',
     ],
     'installable': True,
     'application': False,
