@@ -26,7 +26,7 @@
   <div class="row">
     <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">1. Open the paid order</h3><p class="text-muted mb-0">In Point of Sale, open Orders, select the paid order and click Refund.</p></div></div>
     <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">2. Add the replacement</h3><p class="text-muted mb-0">The returned item appears with a negative quantity. Add the replacement product to the same refund receipt.</p></div></div>
-    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Pay the difference</h3><p class="text-muted mb-0">The payment screen shows the net total. Equal value settles at $0; higher value collects the difference; lower value refunds the balance.</p></div></div>
+    <div class="col-md-4 mb-3"><div class="border rounded-4 p-4 h-100 bg-light"><h3 class="h6 fw-bold mb-2">3. Pay the difference</h3><p class="text-muted mb-0">Refunded lines show negative amounts and replacement lines positive amounts, adding up to the net total. Equal value settles at $0; higher value collects the difference; lower value refunds the balance.</p></div></div>
   </div>
 </section>
 
@@ -39,7 +39,7 @@
   <div class="row">
     <div class="col-lg-6 mb-4 text-center">
       <img class="img-fluid rounded-4 border shadow-sm" src="exchange_order.png" alt="Refund receipt with the returned chair and the replacement desk"/>
-      <p class="text-muted small mt-2 mb-0">The returned chair (-1) and the replacement desk (+1) stay on the same refund receipt. Net total: $231.00.</p>
+      <p class="text-muted small mt-2 mb-0">The returned chair (-1, -$189.00) and the replacement desk (+1, $420.00) stay on the same refund receipt. Net total: $231.00.</p>
     </div>
     <div class="col-lg-6 mb-4 text-center">
       <img class="img-fluid rounded-4 border shadow-sm" src="exchange_payment.png" alt="Payment screen showing the net exchange amount due"/>
@@ -55,7 +55,8 @@
       <li class="mb-2">Example from the screenshots: a customer returns a $189 office chair and takes a $420 study desk. The refund receipt totals $231.00 and the customer pays $231.00 in one payment.</li>
       <li class="mb-2">Requires Odoo 20.0 with Point of Sale (<code>point_of_sale</code>) installed.</li>
       <li class="mb-2">Lightweight JavaScript patch: no new models, menus or configuration; cashiers keep the standard POS refund flow.</li>
-      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (SynthoERP Demo, fictitious products).</li>
+      <li class="mb-2">On an exchange receipt, refunded lines show negative amounts and replacement lines show positive amounts, so the line totals add up to the net amount due.</li>
+      <li class="mb-2">Screenshots are real captures from Odoo 20.0 using demo data (fictitious products).</li>
     </ul>
   </div>
 </section>

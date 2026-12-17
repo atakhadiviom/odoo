@@ -1,6 +1,6 @@
 {
     'name': 'POS Exchange',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'summary': 'Exchange products in Point of Sale on one refund receipt',
     'description': """
 POS Exchange
@@ -17,6 +17,8 @@ Features
 * Payment screen shows the net amount: pay the difference, refund the balance,
   or settle at $0 for an equal-value exchange
 * Keeps the returned and replacement items together on one receipt
+* Keeps line signs consistent on the exchange receipt: refunded lines are
+  negative, replacement lines are positive, and they add up to the net total
 * Uses the standard POS refund flow; no new menus or configuration
 * Lightweight JavaScript patch on the POS order rule that blocks positive lines
   on refund orders

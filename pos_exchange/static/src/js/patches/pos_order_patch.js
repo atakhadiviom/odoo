@@ -16,4 +16,23 @@ patch(PosOrder.prototype, {
         }
         return super.isSaleDisallowed(...arguments);
     },
+
+    /**
+     * A refund receipt that also contains positive replacement lines is an
+     * exchange. Using the normal refund sign (-1) flips the sign of those
+     * positive lines, so their displayed price and stored subtotal contradict
+     * the net total. Keep the regular sign (1) for mixed-sign exchange orders:
+     * refunded lines show negative amounts, replacement lines positive amounts,
+     * and the lines sum to the net total due.
+     */
+    get orderSign() {
+        if (this.isRefund) {
+            const hasNegative = this.lines.some((line) => line.getQuantity() < 0);
+            const hasPositive = this.lines.some((line) => line.getQuantity() > 0);
+            if (hasNegative && hasPositive) {
+                return 1;
+            }
+        }
+        return super.orderSign;
+    },
 });
