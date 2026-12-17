@@ -79,7 +79,7 @@
     <ul class="mb-0">
       <li class="mb-2">Zip uses Odoo's built-in database dump (database and filestore). Dump calls <code>pg_dump</code>, which must be installed and able to connect to the database with the Odoo process environment; in a Docker setup where PostgreSQL runs in another container, set <code>PGHOST</code>, <code>PGUSER</code> and <code>PGPASSWORD</code> for the Odoo service.</li>
       <li class="mb-2">Backup folders must stay inside <code>auto_backup.base_dir</code> (default <code>/var/lib/odoo/backups</code>).</li>
-      <li class="mb-2">The Automatic Database Backup scheduled action is created inactive; the Run daily switch on Settings &gt; Auto Backup enables it (turn on developer mode if the Technical menu is not shown). Only Settings administrators can manage backup configurations.</li>
+      <li class="mb-2">The Automatic Database Backup scheduled action is created inactive; the Run daily switch on Settings &gt; Auto Backup enables it. Only Settings administrators can manage backup configurations.</li>
       <li class="mb-2">Google Drive upload is optional. It uses your own Google Cloud OAuth client and the <code>drive.file</code> scope, so the app only sees the files it creates. The refresh token is stored in a system parameter.</li>
       <li class="mb-2">While the OAuth app in Google Cloud is in Testing mode, Google expires the refresh token after 7 days and uploads stop until you reconnect. Publish the OAuth app or reconnect when needed.</li>
       <li class="mb-2">Keep Backups removes older copies of this database written by the module in the backup folder; set it to 0 to keep every file. Other files in the folder are left alone.</li>

@@ -3,7 +3,10 @@ import tempfile
 from unittest.mock import MagicMock, patch
 
 from odoo.exceptions import UserError
+from odoo.http import Response
 from odoo.tests.common import TransactionCase
+
+from odoo.addons.syntho_auto_backup.controllers import main as controller_main
 
 MODULE_PATH = 'odoo.addons.syntho_auto_backup.models.google_drive'
 CLIENT_ID = 'test-client.apps.googleusercontent.com'
@@ -237,3 +240,63 @@ class TestAdminGuard(TransactionCase):
             'group_ids': [(6, 0, [self.env.ref('base.group_user').id])],
         })
         self.assertFalse(self.drive.with_user(user)._user_may_connect())
+
+
+class TestGoogleCallbackSecurity(TransactionCase):
+    """The OAuth callback validates state first and escapes all HTML output."""
+
+    def _callback(self, session, **params):
+        controller = controller_main.GoogleDriveController()
+        fake_request = MagicMock()
+        fake_request.session = session
+        fake_request.make_response.side_effect = (
+            lambda body, headers=None, status=200: Response(
+                body, headers=headers, status=status))
+        fake_request.redirect.side_effect = lambda url, **kw: Response(
+            '', status=303, headers=[('Location', url)])
+        with patch.object(controller_main, 'request', fake_request), \
+                patch.object(controller, '_is_admin', return_value=True), \
+                patch.object(controller, '_drive') as drive:
+            drive.return_value.exchange_code.side_effect = UserError(
+                '<script>alert(2)</script>')
+            return controller.google_callback(**params)
+
+    def test_error_is_escaped_and_state_consumed(self):
+        session = {'auto_backup_oauth_state': 'state-1'}
+        result = self._callback(
+            session, state='state-1', error='<script>alert(1)</script>')
+        body = result.get_data(as_text=True)
+        self.assertNotIn('<script>', body)
+        self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt;', body)
+        self.assertNotIn('auto_backup_oauth_state', session)
+
+    def test_invalid_state_hides_error_and_keeps_state(self):
+        session = {'auto_backup_oauth_state': 'state-1'}
+        result = self._callback(
+            session, state='wrong-state', error='<script>alert(1)</script>')
+        body = result.get_data(as_text=True)
+        self.assertNotIn('<script>', body)
+        self.assertNotIn('Google returned', body)
+        self.assertIn('Connection expired', body)
+        self.assertEqual(session.get('auto_backup_oauth_state'), 'state-1')
+
+    def test_missing_state_is_rejected_without_consuming(self):
+        session = {'auto_backup_oauth_state': 'state-1'}
+        result = self._callback(session, code='code-1')
+        self.assertIn('Connection expired', result.get_data(as_text=True))
+        self.assertEqual(session.get('auto_backup_oauth_state'), 'state-1')
+
+    def test_non_ascii_state_is_rejected_safely(self):
+        session = {'auto_backup_oauth_state': 'state-1'}
+        result = self._callback(
+            session, state='st\u00e4t\u00e9', code='code-1')
+        self.assertIn('Connection expired', result.get_data(as_text=True))
+        self.assertEqual(session.get('auto_backup_oauth_state'), 'state-1')
+
+    def test_exchange_error_message_is_escaped(self):
+        session = {'auto_backup_oauth_state': 'state-1'}
+        result = self._callback(session, state='state-1', code='code-1')
+        body = result.get_data(as_text=True)
+        self.assertNotIn('<script>', body)
+        self.assertIn('&lt;script&gt;alert(2)&lt;/script&gt;', body)
+        self.assertNotIn('auto_backup_oauth_state', session)

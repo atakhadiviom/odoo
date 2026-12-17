@@ -1,6 +1,6 @@
 {
     'name': 'POS Exchange',
-    'version': '20.0.1.3.0',
+    'version': '20.0.1.4.0',
     'summary': 'Exchange products in Point of Sale on one refund receipt',
     'description': """
 POS Exchange
@@ -25,6 +25,8 @@ Features
 
 Example: a customer returns a $189 office chair and takes a $420 study desk.
 The same refund receipt totals $231.00 and the customer pays $231.00.
+
+Video tutorial: https://www.youtube.com/watch?v=mX4hvBlmzpM
 
 Requirements: Odoo 20.0 with Point of Sale (point_of_sale).
     """,

@@ -1,7 +1,7 @@
 Auto Backup
 ===========
 
-**Version:** 20.0.1.2.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
+**Version:** 20.0.1.3.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
 Schedule automatic backups of your Odoo database to a folder on your server,
 in Odoo ZIP format or as a PostgreSQL custom dump, and optionally upload each
@@ -57,6 +57,9 @@ Notes
   database using the Odoo process environment. In Docker setups where Odoo
   and PostgreSQL are separate containers, set ``PGHOST``, ``PGUSER`` and
   ``PGPASSWORD`` for the Odoo service so ``pg_dump`` can connect.
+- When the database is neutralized (for example a staging copy),
+  ``data/neutralize.sql`` deletes the stored refresh token, client secret
+  and connected account so the copy does not upload to the real Drive.
 
 Requirements
 ------------

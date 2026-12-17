@@ -1,6 +1,6 @@
 {
     'name': 'Product Brand',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'summary': 'Organize products with brand records and logos',
     'description': """
 Product Brand
@@ -21,6 +21,8 @@ Features
 
 Example: in the demo catalog, Forma is assigned to the Ergonomic Office Chair,
 Oakline to the Oak Study Desk and Lumen to the Brass Table Lamp.
+
+Video tutorial: https://www.youtube.com/watch?v=zF2ONWiGilQ
 
 Requirements: Odoo 20.0 with Sales (sale) and Products (product) installed.
 """,

@@ -48,7 +48,6 @@ class ResConfigSettings(models.TransientModel):
         res['auto_backup_daily'] = bool(cron and cron.active)
         return res
 
-    @api.model
     def set_values(self):
         super().set_values()
         cron = self.env.ref(CRON_XMLID, raise_if_not_found=False)

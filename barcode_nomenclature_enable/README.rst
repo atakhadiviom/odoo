@@ -1,7 +1,7 @@
 Barcode Nomenclature
 ====================
 
-**Version:** 20.0.1.2.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
+**Version:** 20.0.1.3.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
 Manage the barcode rules Odoo uses to read product, weight, price and custom
 barcodes, right from the Home Menu, without developer mode or technical
@@ -15,6 +15,11 @@ Features
 - Standard EAN-13, weight, price, customer, cashier, location, package, lot
   and product barcode rules, plus custom prefix rules
 - Works alongside the built-in GS1 nomenclature
+
+Video tutorial
+--------------
+
+https://www.youtube.com/watch?v=FI35IMSv9bA
 
 Requirements
 ------------

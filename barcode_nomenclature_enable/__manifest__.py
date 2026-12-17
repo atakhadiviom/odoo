@@ -1,6 +1,6 @@
 {
     'name': 'Barcode Nomenclature',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'summary': 'Create, edit and manage barcode nomenclature rules from the Home Menu',
     'description': """
 Barcode Nomenclature
@@ -28,6 +28,8 @@ How it works
 2. Open a nomenclature such as Default Nomenclature, or create a new one.
 3. Edit a rule or add a line with its name, sequence, type, encoding and
    barcode pattern.
+
+Video tutorial: https://www.youtube.com/watch?v=FI35IMSv9bA
 
 Requirements: Odoo 20.0 with Inventory (stock) and Barcodes installed; the
 menu is shown to Inventory Managers.

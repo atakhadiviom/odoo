@@ -1,7 +1,7 @@
 {
     'name': 'Thawani Payment',
     'category': 'Accounting/Payment Provider',
-    'version': '20.0.1.3.0',
+    'version': '20.0.1.4.0',
     'summary': 'Accept Thawani Pay checkout payments in Odoo',
     'description': """
 Thawani Payment
@@ -31,6 +31,8 @@ Data sent to Thawani
 The checkout session request includes the transaction reference, order amount
 (converted to OMR), customer name and the related sale order reference when
 available.
+
+Video tutorial: https://www.youtube.com/watch?v=GZRBU5Vjx4U
 
 Requirements
 ------------

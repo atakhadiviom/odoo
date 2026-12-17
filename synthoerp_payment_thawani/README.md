@@ -1,6 +1,6 @@
 # Thawani Payment
 
-**Version:** 20.0.1.3.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
+**Version:** 20.0.1.4.0 | **License:** LGPL-3 | **Author:** atakhadivi.com
 
 Accept Thawani Pay payments on your Odoo eCommerce website. The provider
 creates a Thawani checkout session, redirects the customer to Thawani Pay,
@@ -23,6 +23,10 @@ payment transaction.
 The checkout session request includes the transaction reference, order amount
 (converted to OMR), customer name and the related sale order reference when
 available.
+
+## Video tutorial
+
+https://www.youtube.com/watch?v=GZRBU5Vjx4U
 
 ## Requirements
 

@@ -1,3 +1,4 @@
+import html
 import secrets
 
 from odoo import http
@@ -49,18 +50,22 @@ class GoogleDriveController(http.Controller):
     def google_callback(self, code=None, state=None, error=None, **kwargs):
         if not self._is_admin():
             return self._forbidden()
-        expected = request.session.pop('auto_backup_oauth_state', None)
+        expected = request.session.get('auto_backup_oauth_state')
+        if not expected or not state or not secrets.compare_digest(
+                str(expected).encode('utf-8'), str(state).encode('utf-8')):
+            # Do not consume the session state on an invalid request, and do
+            # not show any Google-supplied error before the state is checked.
+            return self._page(
+                'Connection expired',
+                'This sign-in link is old. Open Settings > Auto Backup and '
+                'click Connect Google Drive again.')
+        request.session.pop('auto_backup_oauth_state', None)
         if error:
             return self._page('Connection cancelled',
                               'Google returned: %s' % error)
         if not code:
             return self._page('Connection failed',
                               'Google did not send an authorization code.')
-        if not expected or state != expected:
-            return self._page(
-                'Connection expired',
-                'This sign-in link is old. Open Settings > Auto Backup and '
-                'click Connect Google Drive again.')
         drive = self._drive()
         try:
             drive.exchange_code(code, drive.redirect_uri())
@@ -69,6 +74,8 @@ class GoogleDriveController(http.Controller):
         return request.redirect(SETTINGS_URL)
 
     def _page(self, title, message):
+        title = html.escape(str(title))
+        message = html.escape(str(message))
         body = (
             '<!DOCTYPE html><html><head><meta charset="utf-8"/>'
             '<title>%s</title></head><body style="font-family:sans-serif;'

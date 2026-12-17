@@ -1,6 +1,6 @@
 {
     'name': 'Unique Product Ref',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'summary': 'Prevent duplicate product internal references',
     'description': """
 Product Unique Internal Reference
@@ -22,6 +22,8 @@ How it works
 1. Each product keeps its own Internal Reference, for example CH-01.
 2. Saving another product with the same reference raises a Validation Error.
 3. Change the reference to a new unique value or leave it empty to save.
+
+Video tutorial: https://www.youtube.com/watch?v=QIJ55u7QvMo
 
 Requires Odoo 20.0 with the standard Products (product) module.
 """,

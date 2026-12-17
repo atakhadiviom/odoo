@@ -151,13 +151,17 @@ class BackupConfig(models.Model):
         })
         return data
 
-    def _keep_last_error(self, message):
+    def _keep_last_error(self, message, clear_drive_link=False):
         """Record a failure outside the current transaction: the button raises,
         which rolls this transaction back, so a plain write would vanish."""
         self.ensure_one()
+        vals = {'last_error': message}
+        if clear_drive_link:
+            # the old link points at an older file; do not show it as this run's
+            vals['drive_web_link'] = False
         try:
             with self.env.registry.cursor() as cr:
-                self.with_env(self.env(cr=cr)).write({'last_error': message})
+                self.with_env(self.env(cr=cr)).write(vals)
         except Exception as exc:  # never hide the original failure
             _logger.warning('Could not record last_error: %s', exc)
 
@@ -175,14 +179,15 @@ class BackupConfig(models.Model):
         if self.upload_drive:
             try:
                 self._upload_to_drive(filepath)
-            except UserError:
+            except UserError as exc:
+                _logger.error('Drive upload failed: %s', exc)
+                message = 'Upload to Google Drive failed: %s' % exc
+                self._keep_last_error(message, clear_drive_link=True)
                 raise
             except Exception as exc:
                 _logger.error('Drive upload failed: %s', exc)
                 message = 'Upload to Google Drive failed: %s' % exc
-                self._keep_last_error(message)
-                # the old link points at an older file; do not show it as this run's
-                self.write({'drive_web_link': False})
+                self._keep_last_error(message, clear_drive_link=True)
                 raise UserError(f'The upload to Google Drive failed: {exc}') from exc
             message = '%s and uploaded to Google Drive' % message
 

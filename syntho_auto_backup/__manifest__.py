@@ -1,6 +1,6 @@
 {
     'name': 'Auto Backup',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'summary': 'Schedule Odoo database backups to your server and Google Drive',
     'description': """
 Auto Backup
